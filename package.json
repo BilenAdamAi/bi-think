@@ -1,0 +1,48 @@
+{
+  "name": "bi-think",
+  "displayName": "bi-think",
+  "description": "Link your thinking in Obsidian vaults from VS Code: follow and complete [[wikilinks]], see backlinks in context, turn unlinked mentions into links, and find the notes your links ask for but that are not written yet.",
+  "publisher": "bilen",
+  "version": "0.1.0",
+  "license": "MIT",
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Other"],
+  "main": "./extension.js",
+  "activationEvents": ["onLanguage:markdown"],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        { "id": "biThink", "title": "bi-think", "icon": "media/icon.svg" }
+      ]
+    },
+    "views": {
+      "biThink": [
+        { "id": "biThink.links", "name": "Links" },
+        { "id": "biThink.ghosts", "name": "Not yet written" }
+      ]
+    },
+    "commands": [
+      { "command": "biThink.refresh", "title": "Re-index the vault", "category": "bi-think", "icon": "$(refresh)" },
+      { "command": "biThink.linkMention", "title": "Link this mention", "category": "bi-think", "icon": "$(link)" },
+      { "command": "biThink.linkAllInNote", "title": "Link every mention in this note", "category": "bi-think", "icon": "$(link)" },
+      { "command": "biThink.createNote", "title": "Write this note", "category": "bi-think", "icon": "$(new-file)" },
+      { "command": "biThink.open", "title": "Open", "category": "bi-think" }
+    ],
+    "menus": {
+      "view/title": [
+        { "command": "biThink.refresh", "when": "view == biThink.links || view == biThink.ghosts", "group": "navigation" }
+      ],
+      "view/item/context": [
+        { "command": "biThink.linkMention", "when": "view == biThink.links && viewItem == mention", "group": "inline" },
+        { "command": "biThink.linkAllInNote", "when": "view == biThink.links && viewItem == mentionSource", "group": "inline" },
+        { "command": "biThink.createNote", "when": "view == biThink.ghosts && viewItem == ghost", "group": "inline" }
+      ],
+      "commandPalette": [
+        { "command": "biThink.linkMention", "when": "false" },
+        { "command": "biThink.linkAllInNote", "when": "false" },
+        { "command": "biThink.createNote", "when": "false" },
+        { "command": "biThink.open", "when": "false" }
+      ]
+    }
+  }
+}
